@@ -74,6 +74,7 @@ export default async function Home() {
         <ProjectList projects={projects} className={enter[3]} />
 
         <Section title="Extras" className={enter[4]}>
+          <BookshelfRow />
           <LabelRow label="Chess">
             <a
               href={site.chess.profile}
@@ -91,7 +92,6 @@ export default async function Home() {
             </span>
             <span className="text-muted">German · Chess</span>
           </LabelRow>
-          <BookshelfRow />
           <LabelRow label="Also">{site.also}</LabelRow>
           <LabelRow label="Biggest fear">{site.fear}</LabelRow>
         </Section>
