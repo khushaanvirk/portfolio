@@ -14,7 +14,7 @@ export const books: Book[] = [
     title: "Psycho-Cybernetics",
     author: "Maxwell Maltz",
     isbn: "9780399176135",
-    quote: "You will act like the sort of person you conceive yourself to be.",
+    quote: "Do your worrying before you place your bet, not after the wheel starts turning.",
   },
   {
     title: "The Will of the Many",
