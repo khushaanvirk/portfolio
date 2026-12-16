@@ -14,7 +14,7 @@ export function joinSkills(skills: readonly string[]) {
   return skills.join(" · ");
 }
 
-/** A titled block on the homepage: Work, Projects, Off the clock. */
+/** A titled block on the homepage: Work, Projects, Bookshelf, Extras. */
 export function Section({
   title,
   children,

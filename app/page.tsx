@@ -2,7 +2,7 @@ import Image from "next/image";
 import Bookshelf from "@/components/home/Bookshelf";
 import ProjectList from "@/components/home/ProjectList";
 import LocalTime from "@/components/home/LocalTime";
-import { LabelRow, Row, Section } from "@/components/home/Rows";
+import { LabelRow, pipeClass, Row, Section } from "@/components/home/Rows";
 import { books } from "@/content/books";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
@@ -75,7 +75,7 @@ export default async function Home() {
 
         <Bookshelf books={books} />
 
-        <Section title="Off the clock">
+        <Section title="Extras">
           <LabelRow label="Chess">
             <a
               href={site.chess.profile}
@@ -86,7 +86,13 @@ export default async function Home() {
               {rapid === null ? "chess.com" : `${rapid} rapid on chess.com`}
             </a>
           </LabelRow>
-          <LabelRow label="German">{streak}-day streak on Duolingo</LabelRow>
+          <LabelRow label="Duolingo">
+            {streak}-day streak
+            <span aria-hidden className={pipeClass}>
+              |
+            </span>
+            <span className="text-muted">German · Chess</span>
+          </LabelRow>
           <LabelRow label="Also">{site.also}</LabelRow>
           <LabelRow label="Biggest fear">{site.fear}</LabelRow>
         </Section>
