@@ -34,15 +34,15 @@ export default function BookshelfPage() {
               enter[Math.min(i + 1, enter.length - 1)]
             )}
           >
-            <div className="relative aspect-[2/3] overflow-hidden rounded-[6px] border border-border bg-surface">
-              <Image
-                src={coverUrl(book)}
-                alt={`${book.title} cover`}
-                fill
-                sizes="80px"
-                className="object-cover"
-              />
-            </div>
+            {/* The cover keeps its own shape, so nothing is cropped. */}
+            <Image
+              src={coverUrl(book)}
+              alt={`${book.title} cover`}
+              width={160}
+              height={240}
+              sizes="80px"
+              className="h-auto w-full rounded-[6px] border border-border bg-surface"
+            />
             <div>
               <p className="font-medium">{book.title}</p>
               <p className="text-secondary">{book.author}</p>

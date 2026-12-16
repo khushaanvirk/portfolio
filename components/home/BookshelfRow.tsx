@@ -24,15 +24,20 @@ export default function BookshelfRow() {
       </Link>
       <div
         aria-hidden
-        className="pointer-events-none absolute left-[calc(100%+48px)] top-[5px] hidden w-[360px] grid-cols-4 gap-3 opacity-0 transition-opacity duration-200 ease-out group-focus-within:opacity-100 group-hover:opacity-100 min-[1200px]:grid"
+        className="pointer-events-none absolute left-[calc(100%+48px)] top-[5px] hidden w-[360px] grid-cols-4 items-end gap-3 opacity-0 transition-opacity duration-200 ease-out group-focus-within:opacity-100 group-hover:opacity-100 min-[1200px]:grid"
       >
         {books.map((book) => (
-          <div
+          // Each cover keeps its own shape, so none is cropped; they line up
+          // along the bottom like books on a shelf.
+          <Image
             key={book.isbn}
-            className="relative aspect-[2/3] overflow-hidden rounded-[6px] border border-border bg-surface"
-          >
-            <Image src={coverUrl(book)} alt="" fill sizes="81px" className="object-cover" />
-          </div>
+            src={coverUrl(book)}
+            alt=""
+            width={162}
+            height={243}
+            sizes="81px"
+            className="h-auto w-full rounded-[6px] border border-border bg-surface"
+          />
         ))}
       </div>
     </div>
