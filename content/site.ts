@@ -23,9 +23,8 @@ export const site = {
     },
   ],
 
-  reading: "Meditations, and The Will of the Many",
-  finished: "Psycho-Cybernetics",
   also: "Climbing, running, techno and dubstep, health",
+  fear: "Leaving something on the table",
 
   // The rapid rating is read live from chess.com's public API.
   chess: {

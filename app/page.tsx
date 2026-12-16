@@ -1,7 +1,9 @@
 import Image from "next/image";
+import Bookshelf from "@/components/home/Bookshelf";
 import ProjectList from "@/components/home/ProjectList";
 import LocalTime from "@/components/home/LocalTime";
 import { LabelRow, Row, Section } from "@/components/home/Rows";
+import { books } from "@/content/books";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { builtMonth, getChessRapid, streakToday } from "@/lib/live";
@@ -71,9 +73,9 @@ export default async function Home() {
 
         <ProjectList projects={projects} />
 
+        <Bookshelf books={books} />
+
         <Section title="Off the clock">
-          <LabelRow label="Reading">{site.reading}</LabelRow>
-          <LabelRow label="Finished">{site.finished}</LabelRow>
           <LabelRow label="Chess">
             <a
               href={site.chess.profile}
@@ -86,6 +88,7 @@ export default async function Home() {
           </LabelRow>
           <LabelRow label="German">{streak}-day streak on Duolingo</LabelRow>
           <LabelRow label="Also">{site.also}</LabelRow>
+          <LabelRow label="Biggest fear">{site.fear}</LabelRow>
         </Section>
 
         <footer className="mt-16 flex flex-wrap justify-between gap-x-4 gap-y-2 text-[13px] text-muted">

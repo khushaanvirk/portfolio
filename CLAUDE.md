@@ -60,8 +60,10 @@ Words and data live in `content/`, layout lives in `app/` and `components/`.
 
 ```
 content/
-  site.ts            name, headline, links, work, books, hobbies,
+  site.ts            name, headline, links, work, hobbies,
                      chess username, Duolingo streak
+  books.ts           the bookshelf: title, author, ISBN for the cover,
+                     and one quote, word for word from the book
   projects/
     types.ts         Project, ProjectPage, Preview, Hero, ...
     index.ts         projects (homepage order) · pageProjects · projectsBySlug

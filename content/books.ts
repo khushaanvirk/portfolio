@@ -1,0 +1,40 @@
+// The bookshelf on the homepage. Covers come from Open Library by ISBN.
+// A quote must be word for word from the book. Leave `quote` out until one
+// has been picked, and the book shows with its cover alone.
+
+export interface Book {
+  title: string;
+  author: string;
+  isbn: string;
+  quote?: string;
+}
+
+export const books: Book[] = [
+  {
+    title: "Psycho-Cybernetics",
+    author: "Maxwell Maltz",
+    isbn: "9780399176135",
+    quote: "You will act like the sort of person you conceive yourself to be.",
+  },
+  {
+    title: "The Will of the Many",
+    author: "James Islington",
+    isbn: "9781982141172",
+    quote:
+      "Nervousness means there's a fear to be faced ahead, Diago. The man who is never nervous, never does anything hard.",
+  },
+  {
+    title: "The Strength of the Few",
+    author: "James Islington",
+    isbn: "9781982141233",
+  },
+  {
+    title: "Meditations",
+    author: "Marcus Aurelius",
+    isbn: "9780812968255",
+  },
+];
+
+export function coverUrl(book: Book) {
+  return `https://covers.openlibrary.org/b/isbn/${book.isbn}-L.jpg`;
+}
