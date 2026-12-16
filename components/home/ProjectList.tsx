@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, type PointerEvent } from "react";
 import { cn } from "@/lib/utils";
 import {
   joinSkills,
@@ -11,6 +11,7 @@ import {
   rowClass,
 } from "@/components/home/Rows";
 import type { Project } from "@/content/projects/types";
+import { colorFade } from "@/lib/styles";
 
 // The preview sits to the right of the 740px column, so it only fits on a
 // wide window. Below this it is not rendered at all, which also keeps phones
@@ -31,7 +32,13 @@ function useIsWide() {
   );
 }
 
-export default function ProjectList({ projects }: { projects: Project[] }) {
+export default function ProjectList({
+  projects,
+  className,
+}: {
+  projects: Project[];
+  className?: string;
+}) {
   // `hover` is the row under the pointer right now; the other rows dim.
   // `shown` is the preview on display, which stays after the pointer leaves.
   const [hover, setHover] = useState<string | null>(null);
@@ -40,11 +47,11 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
   const current = projects.find((p) => p.slug === shown) ?? projects[0];
 
   return (
-    <section className="relative mt-[52px]">
+    <section className={cn("relative mt-[52px]", className)}>
       <h2 className="mb-2 text-[13px] text-muted">Projects</h2>
 
       <div
-        onMouseLeave={() => setHover(null)}
+        onPointerLeave={() => setHover(null)}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setHover(null);
         }}
@@ -56,12 +63,18 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
             setHover(project.slug);
             setShown(project.slug);
           };
+          // A tap on a touchscreen fires pointerenter too. Only a mouse
+          // should dim the other rows, so a tap just opens the project.
+          const onPointerEnter = (event: PointerEvent) => {
+            if (event.pointerType === "mouse") select();
+          };
           const row = (
             <>
               <span>
                 <span
                   className={cn(
-                    "font-medium transition-colors duration-200",
+                    "font-medium",
+                    colorFade,
                     on ? "text-white" : dim ? "text-muted" : "text-primary"
                   )}
                 >
@@ -74,7 +87,8 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
                 )}
                 <span
                   className={cn(
-                    "ml-2.5 transition-colors duration-200",
+                    "ml-2.5",
+                    colorFade,
                     on ? "text-body" : dim ? "text-dim" : "text-secondary"
                   )}
                 >
@@ -85,7 +99,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
                 </span>
                 <span
                   className={cn(
-                    "transition-colors duration-200",
+                    colorFade,
                     on ? "text-secondary" : dim ? "text-dim" : "text-muted"
                   )}
                 >
@@ -95,7 +109,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
               <span
                 className={cn(
                   noteClass,
-                  "transition-colors duration-200",
+                  colorFade,
                   on ? "text-body" : dim && "text-dim"
                 )}
               >
@@ -111,7 +125,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
               target="_blank"
               rel="noopener noreferrer"
               className={rowClass}
-              onMouseEnter={select}
+              onPointerEnter={onPointerEnter}
               onFocus={select}
             >
               {row}
@@ -121,7 +135,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
               key={project.slug}
               href={`/projects/${project.slug}`}
               className={rowClass}
-              onMouseEnter={select}
+              onPointerEnter={onPointerEnter}
               onFocus={select}
             >
               {row}
@@ -139,8 +153,10 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
             {projects.map((project) => {
               const { preview } = project;
               const layer = cn(
-                "absolute inset-0 h-full w-full transition-opacity duration-300",
-                project.slug === shown ? "opacity-100" : "opacity-0",
+                // A 200ms crossfade with a 2px blur on the outgoing image, which
+                // hides the moment both pictures show at half strength.
+                "absolute inset-0 h-full w-full transition-[opacity,filter] duration-200 ease-out",
+                project.slug === shown ? "opacity-100" : "opacity-0 blur-[2px]",
                 preview.type === "drawing" ? "object-contain" : "object-cover",
                 preview.position
               );

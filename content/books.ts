@@ -1,6 +1,6 @@
-// The bookshelf on the homepage. Covers come from Open Library by ISBN.
-// A quote must be word for word from the book. Leave `quote` out until one
-// has been picked, and the book shows with its cover alone.
+// The Bookshelf row in Extras and the /bookshelf page. Covers come from Open
+// Library by ISBN. A quote must be word for word from the book. Leave `quote`
+// out until one has been picked, and the book shows without one.
 
 export interface Book {
   title: string;

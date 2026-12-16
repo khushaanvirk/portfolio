@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { linkClass, quietLinkClass } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Resume · Khushaan Virk",
@@ -11,16 +12,13 @@ export default function ResumePage() {
   return (
     <main className="mx-auto min-h-screen w-full max-w-5xl px-6 py-10">
       <div className="mb-6 flex items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="inline-flex min-h-11 items-center text-secondary transition-colors hover:text-white"
-        >
-          Back to Khushaan Virk
+        <Link href="/" className={quietLinkClass}>
+          Back
         </Link>
         <a
           href="/resume.pdf"
           download="Khushaan_Virk_Resume.pdf"
-          className="inline-flex min-h-11 items-center underline decoration-[#4A4A4D] underline-offset-4 transition-colors hover:text-white"
+          className={`inline-flex min-h-11 items-center ${linkClass}`}
         >
           Download PDF
         </a>

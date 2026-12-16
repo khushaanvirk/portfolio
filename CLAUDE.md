@@ -20,10 +20,11 @@ npm run lint
 
 ## Design
 
-Minimal on purpose. White text on near-black, **no accent colour**, no
-animation beyond colour and opacity fades. Text is short everywhere: a project
-gets one line on the homepage and one or two sentences on its page. Don't add
-long write-ups, tag pills, cards, or decorative effects.
+Minimal on purpose. White text on near-black, **no accent colour**. Text is
+short everywhere: a project gets one line on the homepage and one or two
+sentences on its page. No line that explains what the reader can already see
+(no "what I've read", no "the line I keep"). Don't add long write-ups, tag
+pills, cards, or decorative effects.
 
 Colours are `@theme` tokens in `app/globals.css`. Use the token classes
 (`text-secondary`, `border-border`, `bg-surface`), not raw hex.
@@ -52,6 +53,14 @@ Recurring patterns:
   (360px) sits to its right. Project pages use a 760px column.
 - **One line per row.** On a desktop window no homepage row should wrap. If a
   new row does, shorten its description or drop a skill.
+- **Motion.** Follows Emil Kowalski's rules. Shared classes live in
+  `lib/styles.ts`. Colour changes on hover: 150ms `ease` (`colorFade`).
+  Things that appear: 200ms with the strong `ease-out` token
+  (`cubic-bezier(0.23, 1, 0.32, 1)`), never `ease-in`. Animate only opacity,
+  transform and a small blur, and name the property, never `all`. Each page
+  fades its blocks in once on load (`enter`, 60ms apart). Hover effects only
+  on a mouse: Tailwind's `hover:` already checks, and JS hover checks
+  `pointerType`. `prefers-reduced-motion` keeps fades and drops movement.
 - **Print.** `globals.css` turns any page black-on-white for "Save as PDF".
 
 ## Content
@@ -139,6 +148,7 @@ cache — `rm -rf .next/cache/images`. It keys on URL, not file contents.
 |---|---|
 | `/` | re-rendered at most hourly, for the chess rating and streak |
 | `/projects/[slug]` | SSG from `generateStaticParams`, projects with a `page` |
+| `/bookshelf` | covers and quotes from `content/books.ts`; the homepage links it from one row in Extras |
 | `/resume` | embeds `public/resume.pdf`; swapping the PDF needs no code change |
 | `/opengraph-image`, `/icon.svg` | generated social preview and favicon |
 

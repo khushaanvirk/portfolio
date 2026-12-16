@@ -1,18 +1,15 @@
 import Image from "next/image";
-import Bookshelf from "@/components/home/Bookshelf";
+import BookshelfRow from "@/components/home/BookshelfRow";
 import ProjectList from "@/components/home/ProjectList";
 import LocalTime from "@/components/home/LocalTime";
 import { LabelRow, pipeClass, Row, Section } from "@/components/home/Rows";
-import { books } from "@/content/books";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { builtMonth, getChessRapid, streakToday } from "@/lib/live";
+import { enter, linkClass } from "@/lib/styles";
 
 // Re-render at most once an hour so the chess rating and the streak stay current.
 export const revalidate = 3600;
-
-const linkClass =
-  "underline decoration-[#4A4A4D] underline-offset-4 transition-colors hover:text-white";
 
 export default async function Home() {
   const rapid = await getChessRapid(site.chess.username);
@@ -29,7 +26,7 @@ export default async function Home() {
     // preview (360px, 48px to the right) sits inside the centred block.
     <div className="mx-auto w-full max-w-[788px] px-6 pb-24 pt-24 min-[1200px]:max-w-[1196px]">
       <main className="max-w-[740px]">
-        <header className="flex items-center gap-3.5">
+        <header className={`flex items-center gap-3.5 ${enter[0]}`}>
           <Image
             src="/avatar.png"
             alt=""
@@ -44,7 +41,10 @@ export default async function Home() {
           </div>
         </header>
 
-        <nav aria-label="Links" className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+        <nav
+          aria-label="Links"
+          className={`mt-4 flex flex-wrap gap-x-5 gap-y-1 ${enter[1]}`}
+        >
           {site.links.map((link) => (
             <a
               key={link.label}
@@ -59,7 +59,7 @@ export default async function Home() {
           ))}
         </nav>
 
-        <Section title="Work">
+        <Section title="Work" className={enter[2]}>
           {site.work.map((job) => (
             <Row
               key={job.name}
@@ -71,11 +71,9 @@ export default async function Home() {
           ))}
         </Section>
 
-        <ProjectList projects={projects} />
+        <ProjectList projects={projects} className={enter[3]} />
 
-        <Bookshelf books={books} />
-
-        <Section title="Extras">
+        <Section title="Extras" className={enter[4]}>
           <LabelRow label="Chess">
             <a
               href={site.chess.profile}
@@ -93,11 +91,12 @@ export default async function Home() {
             </span>
             <span className="text-muted">German · Chess</span>
           </LabelRow>
+          <BookshelfRow />
           <LabelRow label="Also">{site.also}</LabelRow>
           <LabelRow label="Biggest fear">{site.fear}</LabelRow>
         </Section>
 
-        <footer className="mt-16 flex flex-wrap justify-between gap-x-4 gap-y-2 text-[13px] text-muted">
+        <footer className={`mt-16 flex ${enter[5]} flex-wrap justify-between gap-x-4 gap-y-2 text-[13px] text-muted`}>
           <span>
             {site.location}
             <LocalTime timeZone={site.timeZone} />

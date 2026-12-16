@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { cn } from "@/lib/utils";
+import { colorFade, enter, linkClass, quietLinkClass } from "@/lib/styles";
+import { labelRowClass } from "@/components/home/Rows";
 import { pageProjects, projectsBySlug } from "@/content/projects";
 import type { Hero } from "@/content/projects/types";
 
@@ -33,9 +35,6 @@ const ASPECT: Record<Hero["aspect"], string> = {
 };
 
 const frame = "overflow-hidden rounded-[10px] border border-border bg-surface";
-
-const linkClass =
-  "inline-flex min-h-11 items-center underline decoration-[#4A4A4D] underline-offset-4 transition-colors hover:text-white";
 
 function HeroMedia({ hero, sizes }: { hero: Hero; sizes: string }) {
   if (hero.type === "video") {
@@ -83,7 +82,7 @@ export default async function ProjectPage({ params }: PageProps) {
         {page.specs.map((spec) => (
           <div
             key={spec.label}
-            className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-4 border-t border-border py-[11px]"
+            className={labelRowClass}
           >
             <dt className="text-secondary">{spec.label}</dt>
             <dd>{spec.value}</dd>
@@ -98,7 +97,7 @@ export default async function ProjectPage({ params }: PageProps) {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={linkClass}
+              className={cn("inline-flex min-h-11 items-center", linkClass)}
             >
               {link.label}
             </a>
@@ -110,24 +109,21 @@ export default async function ProjectPage({ params }: PageProps) {
 
   return (
     <main className="mx-auto w-full max-w-[808px] px-6 pb-24 pt-14">
-      <Link
-        href="/"
-        className="inline-flex min-h-11 items-center text-secondary transition-colors hover:text-white print:hidden"
-      >
-        Back to Khushaan Virk
+      <Link href="/" className={cn(quietLinkClass, "print:hidden")}>
+        Back
       </Link>
 
-      <header className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+      <header className={cn(enter[0], "mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2")}>
         <h1 className="text-[28px] font-medium leading-tight tracking-[-0.02em]">
           {project.title}
         </h1>
         <span className="font-mono text-[12.5px] text-muted">{page.dates}</span>
       </header>
-      <p className="mt-3.5 max-w-[560px] text-body">{page.blurb}</p>
+      <p className={cn("mt-3.5 max-w-[560px] text-body", enter[1])}>{page.blurb}</p>
 
       {portrait ? (
         // A tall photo or video sits beside the specs, and above them on a phone.
-        <div className="mt-10 flex flex-wrap items-start gap-x-12 gap-y-8">
+        <div className={cn("mt-10 flex flex-wrap items-start gap-x-12 gap-y-8", enter[2])}>
           <div className="w-[280px] max-w-full shrink-0">
             <HeroMedia hero={page.hero} sizes="280px" />
           </div>
@@ -135,15 +131,15 @@ export default async function ProjectPage({ params }: PageProps) {
         </div>
       ) : (
         <>
-          <div className="mt-10">
+          <div className={cn("mt-10", enter[2])}>
             <HeroMedia hero={page.hero} sizes="(max-width: 808px) 100vw, 760px" />
           </div>
-          <div className="mt-10">{details}</div>
+          <div className={cn("mt-10", enter[3])}>{details}</div>
         </>
       )}
 
       {page.media.length > 0 && (
-        <div className="mt-14 grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+        <div className={cn("mt-14 grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2", enter[4])}>
           {page.media.map((item) => (
             <figure key={item.src}>
               <a
@@ -174,13 +170,13 @@ export default async function ProjectPage({ params }: PageProps) {
       >
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center text-secondary transition-colors hover:text-white"
+          className={quietLinkClass}
         >
           All projects
         </Link>
         <Link
           href={`/projects/${next.slug}`}
-          className="inline-flex min-h-11 items-center transition-colors hover:text-white"
+          className={cn("inline-flex min-h-11 items-center hover:text-white", colorFade)}
         >
           Next: {next.title}
         </Link>

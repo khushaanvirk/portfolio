@@ -5,6 +5,10 @@ import { cn } from "@/lib/utils";
 export const rowClass =
   "grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 border-t border-border py-[11px]";
 
+/** A row with a fixed-width grey label on the left (Extras, project specs). */
+export const labelRowClass =
+  "grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-4 border-t border-border py-[11px]";
+
 export const noteClass = "font-mono text-[12.5px] text-muted";
 
 /** The "|" between a row's description and its skills. */
@@ -14,7 +18,7 @@ export function joinSkills(skills: readonly string[]) {
   return skills.join(" · ");
 }
 
-/** A titled block on the homepage: Work, Projects, Bookshelf, Extras. */
+/** A titled block on the homepage: Work, Projects, Extras. */
 export function Section({
   title,
   children,
@@ -75,7 +79,7 @@ export function LabelRow({
   children: ReactNode;
 }) {
   return (
-    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-4 border-t border-border py-[11px]">
+    <div className={labelRowClass}>
       <span className="text-secondary">{label}</span>
       <span>{children}</span>
     </div>
