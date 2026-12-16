@@ -6,7 +6,7 @@ export interface Book {
   title: string;
   author: string;
   isbn: string;
-  /** Use this cover instead of Open Library's, when theirs is the wrong art. */
+  /** A cover in public/books/, when Open Library has the wrong art. */
   cover?: string;
   quote?: string;
 }
@@ -15,9 +15,10 @@ export const books: Book[] = [
   {
     title: "Psycho-Cybernetics",
     author: "Maxwell Maltz",
-    // The 2015 Updated and Expanded edition, with Matt Furey's commentary.
-    isbn: "9780399176135",
-    cover: "https://images2.penguinrandomhouse.com/cover/9780399176135",
+    // The Updated and Expanded edition from Profile Books, with Matt Furey's
+    // commentary: white top, orange and black faces along the bottom.
+    isbn: "9781800812925",
+    cover: "/books/psycho-cybernetics.jpg",
     quote: "Do your worrying before you place your bet, not after the wheel starts turning.",
   },
   {

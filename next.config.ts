@@ -10,8 +10,6 @@ const nextConfig: NextConfig = {
     // Book covers on the bookshelf.
     remotePatterns: [
       { protocol: "https", hostname: "covers.openlibrary.org", pathname: "/b/isbn/**" },
-      // The publisher's own cover, for an edition Open Library shows wrong.
-      { protocol: "https", hostname: "images2.penguinrandomhouse.com", pathname: "/cover/**" },
     ],
   },
 };
