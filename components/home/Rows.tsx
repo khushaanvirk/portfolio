@@ -132,12 +132,12 @@ export function PhoneRow({
         )}
       </span>
       {skill && (
-        <span className="text-[13px] text-muted max-[360px]:hidden group-open:hidden">
+        <span className="text-[13px] text-muted max-[360px]:hidden group-open:hidden group-data-[m=year]/p:hidden">
           {skill}
         </span>
       )}
       <span
-        className={cn(noteClass, skill && "min-[360px]:hidden group-open:inline")}
+        className={cn(noteClass, skill && "min-[360px]:hidden group-open:inline group-data-[m=year]/p:inline")}
       >
         {note}
       </span>
