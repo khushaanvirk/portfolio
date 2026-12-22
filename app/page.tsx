@@ -24,7 +24,7 @@ export default async function Home() {
     // 740px of text, wide enough for a project's description and skills to
     // share one line. On a wide window the container grows so the project
     // preview (360px, 48px to the right) sits inside the centred block.
-    <div className="mx-auto w-full max-w-[788px] px-6 pb-24 pt-24 min-[1200px]:max-w-[1196px]">
+    <div className="mx-auto w-full max-w-[788px] px-6 pb-24 max-[360px]:px-4 pt-24 min-[1200px]:max-w-[1196px]">
       <main className="max-w-[740px]">
         <header className={`flex items-center gap-3.5 ${enter[0]}`}>
           <Image
@@ -37,7 +37,10 @@ export default async function Home() {
           />
           <div>
             <h1 className="font-medium">{site.name}</h1>
-            <p className="text-secondary">{site.headline}</p>
+            <p className="text-secondary max-sm:hidden">{site.headline}</p>
+            <p className="text-secondary max-[375px]:text-[13px] max-[375px]:leading-6 sm:hidden">
+              {site.headlineShort}
+            </p>
           </div>
         </header>
 

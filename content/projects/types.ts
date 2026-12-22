@@ -57,7 +57,8 @@ export interface Project {
   /**
    * Three or four skills shown after the line, behind a "|". Use the words a
    * job posting would use (PCB design, Embedded C, Python), not part numbers
-   * or features. Line and skills together must fit on one row.
+   * or features. Line and skills together must fit on one row. Put the main
+   * one first and keep it short: a phone shows it next to the title.
    */
   skills: string[];
   preview: Preview;

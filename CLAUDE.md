@@ -52,7 +52,10 @@ Recurring patterns:
   skills fit on one line. On windows 1200px and wider the project preview
   (360px) sits to its right. Project pages use a 760px column.
 - **One line per row.** On a desktop window no homepage row should wrap. If a
-  new row does, shorten its description or drop a skill.
+  new row does, shorten its description or drop a skill. On a phone (below
+  640px) Work and Projects rows are a `PhoneRow`: name, main skill (or role and
+  dates), and a chevron. A tap opens the description, all the skills, the year
+  and the link. Extras and the headline also keep to one line down to 320px.
 - **Motion.** Follows Emil Kowalski's rules. Shared classes live in
   `lib/styles.ts`. Colour changes on hover: 150ms `ease` (`colorFade`).
   Things that appear: 200ms with the strong `ease-out` token
@@ -69,7 +72,7 @@ Words and data live in `content/`, layout lives in `app/` and `components/`.
 
 ```
 content/
-  site.ts            name, headline, links, work, hobbies,
+  site.ts            name, headline (and a short one for phones), links, work, hobbies,
                      chess username, Duolingo streak
   books.ts           the bookshelf: title, author, ISBN for the cover,
                      and one quote, word for word from the book
@@ -154,5 +157,5 @@ cache — `rm -rf .next/cache/images`. It keys on URL, not file contents.
 
 ## Notes
 
-- Mobile-first; verify 375 / 768 / 1440 on layout changes.
+- Mobile-first; verify 320 / 375 / 768 / 1440 on layout changes.
 - `.env*` is gitignored. Never commit secrets.

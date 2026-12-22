@@ -2,13 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useSyncExternalStore, type PointerEvent } from "react";
+import { Fragment, useState, useSyncExternalStore, type PointerEvent } from "react";
 import { cn } from "@/lib/utils";
 import {
   joinSkills,
   noteClass,
+  PhoneRow,
   pipeClass,
   rowClass,
+  skillsClass,
 } from "@/components/home/Rows";
 import type { Project } from "@/content/projects/types";
 import { colorFade } from "@/lib/styles";
@@ -94,11 +96,12 @@ export default function ProjectList({
                 >
                   {project.line}
                 </span>
-                <span aria-hidden className={pipeClass}>
+                <span aria-hidden className={cn(pipeClass, skillsClass)}>
                   |
                 </span>
                 <span
                   className={cn(
+                    skillsClass,
                     colorFade,
                     on ? "text-secondary" : dim ? "text-dim" : "text-muted"
                   )}
@@ -118,13 +121,12 @@ export default function ProjectList({
             </>
           );
 
-          return project.externalUrl ? (
+          const wideRow = project.externalUrl ? (
             <a
-              key={project.slug}
               href={project.externalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={rowClass}
+              className={cn(rowClass, "relative max-sm:hidden")}
               onPointerEnter={onPointerEnter}
               onFocus={select}
             >
@@ -132,14 +134,27 @@ export default function ProjectList({
             </a>
           ) : (
             <Link
-              key={project.slug}
               href={`/projects/${project.slug}`}
-              className={rowClass}
+              className={cn(rowClass, "relative max-sm:hidden")}
               onPointerEnter={onPointerEnter}
               onFocus={select}
             >
               {row}
             </Link>
+          );
+
+          return (
+            <Fragment key={project.slug}>
+              <PhoneRow
+                name={project.title}
+                line={project.line}
+                skill={project.skills[0]}
+                note={project.year}
+                skills={project.skills}
+                href={project.externalUrl ?? `/projects/${project.slug}`}
+              />
+              {wideRow}
+            </Fragment>
           );
         })}
       </div>
