@@ -9,7 +9,11 @@ import {
   noteClass,
   pipeClass,
   rowClass,
+  midOnly,
+  wideOnly,
+  type PhoneLayout,
 } from "@/components/home/Rows";
+import { PhoneRow } from "@/components/home/PhoneRow";
 import type { Project } from "@/content/projects/types";
 import { colorFade } from "@/lib/styles";
 
@@ -35,7 +39,9 @@ function useIsWide() {
 export default function ProjectList({
   projects,
   className,
+  layout,
 }: {
+  layout: PhoneLayout;
   projects: Project[];
   className?: string;
 }) {
@@ -44,6 +50,7 @@ export default function ProjectList({
   const [hover, setHover] = useState<string | null>(null);
   const [shown, setShown] = useState(projects[0].slug);
   const wide = useIsWide();
+  const compact = layout !== "now";
   const current = projects.find((p) => p.slug === shown) ?? projects[0];
 
   return (
@@ -88,17 +95,19 @@ export default function ProjectList({
                 <span
                   className={cn(
                     "ml-2.5",
+                    compact && midOnly,
                     colorFade,
                     on ? "text-body" : dim ? "text-dim" : "text-secondary"
                   )}
                 >
                   {project.line}
                 </span>
-                <span aria-hidden className={pipeClass}>
+                <span aria-hidden className={cn(pipeClass, compact && "max-md:hidden")}>
                   |
                 </span>
                 <span
                   className={cn(
+                    compact && wideOnly,
                     colorFade,
                     on ? "text-secondary" : dim ? "text-dim" : "text-muted"
                   )}
@@ -110,13 +119,34 @@ export default function ProjectList({
                 className={cn(
                   noteClass,
                   colorFade,
+                  layout === "skill" && "max-sm:sr-only",
                   on ? "text-body" : dim && "text-dim"
                 )}
               >
                 {project.year}
               </span>
+              {layout === "skill" && (
+                <span aria-hidden className="text-[13px] text-muted sm:hidden">
+                  {project.skills[0]}
+                </span>
+              )}
             </>
           );
+
+          if (layout === "open") {
+            return (
+              <PhoneRow
+                key={project.slug}
+                layout="open"
+                name={project.title}
+                detail={project.line}
+                note={project.year}
+                skills={project.skills}
+                href={project.externalUrl ?? `/projects/${project.slug}`}
+                external={!!project.externalUrl}
+              />
+            );
+          }
 
           return project.externalUrl ? (
             <a
@@ -124,7 +154,7 @@ export default function ProjectList({
               href={project.externalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={rowClass}
+              className={cn(rowClass, compact && "relative")}
               onPointerEnter={onPointerEnter}
               onFocus={select}
             >
@@ -134,7 +164,7 @@ export default function ProjectList({
             <Link
               key={project.slug}
               href={`/projects/${project.slug}`}
-              className={rowClass}
+              className={cn(rowClass, compact && "relative")}
               onPointerEnter={onPointerEnter}
               onFocus={select}
             >

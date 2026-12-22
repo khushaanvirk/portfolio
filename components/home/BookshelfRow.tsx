@@ -16,7 +16,7 @@ const authors = [...new Set(books.map((book) => book.author.split(" ").at(-1)))]
 export default function BookshelfRow() {
   return (
     <div className="group relative">
-      <Link href="/bookshelf" className={labelRowClass}>
+      <Link href="/bookshelf" data-label-row className={labelRowClass}>
         <span className="text-secondary">Bookshelf</span>
         <span className={`group-hover:text-white ${colorFade}`}>
           {authors.join(", ")}

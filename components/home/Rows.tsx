@@ -79,9 +79,21 @@ export function LabelRow({
   children: ReactNode;
 }) {
   return (
-    <div className={labelRowClass}>
+    <div data-label-row className={labelRowClass}>
       <span className="text-secondary">{label}</span>
       <span>{children}</span>
     </div>
   );
 }
+
+/**
+ * EXPERIMENT, not for main: the phone layouts being compared.
+ * now = as it is today, year = name and year, skill = name and main skill,
+ * open = name and year, and a tap opens the rest under the row.
+ */
+export type PhoneLayout = "now" | "year" | "skill" | "open";
+
+/** Off the screen on a phone, still read out by a screen reader. */
+export const wideOnly = "max-md:sr-only";
+/** From 640px a row has room for its description again, but not its skills. */
+export const midOnly = "max-sm:sr-only";
