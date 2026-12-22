@@ -23,8 +23,7 @@ export const site = {
     },
   ],
 
-  also: "Climbing, running, EDM, health",
-  fear: "Leaving something on the table",
+  also: "Climbing, running, reading, health",
 
   // The rapid rating is read live from chess.com's public API.
   chess: {

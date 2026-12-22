@@ -93,7 +93,6 @@ export default async function Home() {
             <span className="text-muted">German · Chess</span>
           </LabelRow>
           <LabelRow label="Also">{site.also}</LabelRow>
-          <LabelRow label="Biggest fear">{site.fear}</LabelRow>
         </Section>
 
         <footer className={`mt-16 flex ${enter[5]} flex-wrap justify-between gap-x-4 gap-y-2 text-[13px] text-muted`}>
