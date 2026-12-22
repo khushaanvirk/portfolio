@@ -121,7 +121,10 @@ export function PhoneRow({
         <span className="font-medium">{name}</span>
         {role && <span className="ml-2.5 text-secondary">{role}</span>}
       </span>
-      <span className={noteClass}>{note}</span>
+      <span>
+        <span className={cn(noteClass, line && "group-data-[m=skill]/p:hidden")}>{note}</span>
+        {line && <span className="hidden text-[13px] text-muted group-data-[m=skill]/p:inline">{skills[0]}</span>}
+      </span>
     </>
   );
   const grid = cn(rowClass, "grid-cols-[minmax(0,1fr)_auto_12px] gap-x-3");
@@ -143,9 +146,17 @@ export function PhoneRow({
         <svg
           aria-hidden
           viewBox="0 0 12 12"
-          className="h-3 w-3 self-center fill-none stroke-secondary stroke-[1.5] transition-transform duration-200 ease-out [stroke-linecap:round] [stroke-linejoin:round] group-open:rotate-180"
+          className="h-3 w-3 self-center fill-none stroke-secondary stroke-[1.5] transition-transform duration-200 ease-out [stroke-linecap:round] [stroke-linejoin:round] group-open:rotate-180 group-data-[m=plus]/p:hidden"
         >
           <path d="M2 4.25 6 8.25l4-4" />
+        </svg>
+        <svg
+          aria-hidden
+          viewBox="0 0 12 12"
+          className="hidden h-3 w-3 self-center fill-none stroke-secondary stroke-[1.5] group-data-[m=plus]/p:block [stroke-linecap:round]"
+        >
+          <path d="M1 6h10" />
+          <path d="M6 1v10" className="group-open:hidden" />
         </svg>
       </summary>
       <div className="animate-open pb-3.5 text-[14px]">
