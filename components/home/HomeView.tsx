@@ -11,7 +11,8 @@ import { enter, linkClass } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 // Extras on a phone: a narrower label column, so the values get the room.
-const tight = "[&_[data-label-row]]:max-sm:grid-cols-[76px_minmax(0,1fr)] [&_[data-label-row]]:max-sm:gap-3";
+const tight =
+  "[&_[data-label-row]]:max-sm:grid-cols-[72px_minmax(0,1fr)] [&_[data-label-row]]:max-sm:gap-2.5 [&_[data-label-row]]:max-[374px]:grid-cols-[64px_minmax(0,1fr)] [&_[data-label-row]]:max-[374px]:text-[13px]";
 
 export async function HomeView({ layout }: { layout: PhoneLayout }) {
   const rapid = await getChessRapid(site.chess.username);
@@ -109,12 +110,10 @@ export async function HomeView({ layout }: { layout: PhoneLayout }) {
           </LabelRow>
           <LabelRow label="Duolingo">
             {streak}-day streak
-            <span className={layout === "now" ? "" : "max-[359px]:sr-only"}>
-              <span aria-hidden className={pipeClass}>
-                |
-              </span>
-              <span className="text-muted">German · Chess</span>
+            <span aria-hidden className={pipeClass}>
+              |
             </span>
+            <span className="text-muted">German · Chess</span>
           </LabelRow>
           <LabelRow label="Also">{site.also}</LabelRow>
         </Section>
