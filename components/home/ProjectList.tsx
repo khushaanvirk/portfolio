@@ -154,7 +154,7 @@ export default function ProjectList({
               href={project.externalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(rowClass, compact && "relative")}
+              className={cn(rowClass, compact && "relative max-[359px]:gap-3")}
               onPointerEnter={onPointerEnter}
               onFocus={select}
             >
@@ -164,7 +164,7 @@ export default function ProjectList({
             <Link
               key={project.slug}
               href={`/projects/${project.slug}`}
-              className={cn(rowClass, compact && "relative")}
+              className={cn(rowClass, compact && "relative max-[359px]:gap-3")}
               onPointerEnter={onPointerEnter}
               onFocus={select}
             >

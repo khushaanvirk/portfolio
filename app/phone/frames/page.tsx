@@ -26,7 +26,7 @@ function Frames() {
               src={`/phone/${l}`}
               style={{
                 width: w,
-                height: 1800,
+                height: 2600,
                 transformOrigin: "0 0",
                 transform: `scale(${zoom}) translateY(${-y}px)`,
               }}

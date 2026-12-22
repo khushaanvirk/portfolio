@@ -39,7 +39,7 @@ export async function HomeView({ layout }: { layout: PhoneLayout }) {
           />
           <div>
             <h1 className="font-medium">{site.name}</h1>
-            <p className="text-secondary">
+            <p className={cn("text-secondary", layout !== "now" && "max-[374px]:text-[13px] max-[374px]:leading-6")}>
               {layout === "now" ? (
                 site.headline
               ) : (
