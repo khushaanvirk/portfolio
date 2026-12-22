@@ -4,6 +4,9 @@
 export const site = {
   name: "Khushaan Virk",
   headline: "EE @ UBC | SWE @ Advizr | Incoming SWE @ Bosch",
+  // Phones show this one, so the headline stays on one line. Advizr is right
+  // below it, under Work.
+  headlineShort: "EE @ UBC | Incoming SWE @ Bosch",
 
   links: [
     { label: "Resume", href: "/resume.pdf", download: "Khushaan_Virk_Resume.pdf" },
