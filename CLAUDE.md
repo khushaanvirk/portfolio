@@ -153,7 +153,8 @@ cache — `rm -rf .next/cache/images`. It keys on URL, not file contents.
 | `/projects/[slug]` | SSG from `generateStaticParams`, projects with a `page` |
 | `/bookshelf` | covers and quotes from `content/books.ts`; the homepage links it from one row in Extras |
 | `/resume` | embeds `public/resume.pdf`; swapping the PDF needs no code change |
-| `/opengraph-image`, `/icon.svg` | generated social preview and favicon |
+| `/opengraph-image` | generated social preview |
+| `/favicon.ico`, `/icon1.png` to `/icon3.png`, `/apple-icon.png` | favicon, from a CC0 Walters Art Museum photo of Marcus Aurelius (23.215); 16 and 32 px are drawn separately so they stay clear in a tab |
 
 ## Notes
 
